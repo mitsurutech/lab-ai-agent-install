@@ -111,11 +111,12 @@ services:
     volumes:
       - work:/home/node
     tty: true
-    # The agent is a large program and npm needs room to install it.
+    # The agent is a large program: it needs about 700 MB to answer one question, more
+    # in a long session, and npm needs room to install it.
     deploy:
       resources:
         limits:
-          memory: 512M
+          memory: 1536M
 
 volumes:
   work:
